@@ -1,0 +1,30 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Uploaded files
+backend/uploads/
+uploads/
+
+# Editor settings
+.vscode/
+
+# Local configuration
+settinngs.json
+
+# Logs and local databases
+*.log
+*.sqlite
+*.sqlite3
+
+# Operating system
+.DS_Store
+Thumbs.db

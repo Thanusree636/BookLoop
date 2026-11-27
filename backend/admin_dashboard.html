@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookLoop | Admin Dashboard</title>
+    
+    <link rel="stylesheet" href="/admin_dashboard.css">
+    <script src="/admin_dashboard.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>BookLoop</h2>
+                <p>ADMIN PANEL</p>
+            </div>
+
+            <nav>
+                <a href="#overview" class="active">Overview</a>
+                <a href="#users">Users</a>
+                <a href="#books">Books</a>
+                <a href="#exchanges">Exchange Requests</a>
+                <a href="#deliveries">Deliveries</a>
+                <a href="#reports">Reports</a>
+            </nav>
+            <div class="sidebar-art" aria-hidden="true">
+    <div class="sidebar-plant">
+        <span>🌿</span>
+        <div class="plant-pot"></div>
+    </div>
+
+    <div class="book-stack">
+        <div class="book book-one"></div>
+        <div class="book book-two"></div>
+        <div class="book book-three"></div>
+    </div>
+</div>
+            <button id="adminLogoutBtn" class="logout-btn">
+                Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage your BookLoop platform</p>
+                </div>
+
+                <div class="admin-profile">
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+            <section id="overview">
+
+                <h2>Overview</h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Users</p>
+                        <h3 id="totalUsers">--</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Books</p>
+                        <h3 id="totalBooks">--</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Exchange Requests</p>
+                        <h3 id="totalExchanges">--</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Pending Deliveries</p>
+                        <h3 id="pendingDeliveries">--</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section id="users" class="dashboard-section">
+                <h2>User Management</h2>
+                <p>View and manage registered BookLoop users.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="4">Loading users...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="books" class="dashboard-section">
+                <h2>Book Management</h2>
+                <p>Monitor books listed on the platform.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book ID</th>
+                                <th>Title</th>
+                                <th>Owner</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksTableBody">
+                            <tr>
+                                <td colspan="4">Book data will appear here.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="exchanges" class="dashboard-section">
+                <h2>Exchange Requests</h2>
+                <p>Monitor book exchange requests.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Requester</th>
+                                <th>Book</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exchangesTableBody">
+                            <tr>
+                                <td colspan="4">Exchange data will appear here.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="deliveries" class="dashboard-section">
+                <h2>Delivery Monitoring</h2>
+                <p>Monitor ongoing and pending deliveries.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Delivery ID</th>
+                                <th>Status</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deliveriesTableBody">
+                            <tr>
+                                <td colspan="3">Delivery data will appear here.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            
+<section id="reports" class="dashboard-section">
+    <h2>Reports & Reviews</h2>
+    <p>Monitor user feedback and book ratings across BookLoop.</p>
+
+    <div class="review-stats">
+        <div class="review-stat-card">
+            <span>Total Reviews</span>
+            <h3 id="totalReviews">0</h3>
+        </div>
+
+        <div class="review-stat-card">
+            <span>Average User Rating</span>
+            <h3 id="averageUserRating">0 / 5</h3>
+        </div>
+
+        <div class="review-stat-card">
+            <span>Average Book Rating</span>
+            <h3 id="averageBookRating">0 / 5</h3>
+        </div>
+    </div>
+
+    <h3 class="reviews-heading">Recent User Reviews</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reviewer</th>
+                    <th>Reviewed User</th>
+                    <th>User Rating</th>
+                    <th>User Comment</th>
+                    <th>Book</th>
+                    <th>Book Rating</th>
+                    <th>Book Comment</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="reviewsTableBody">
+                <tr>
+                    <td colspan="8">Loading reviews...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+        </main>
+
+    </div>
+<div class="logout-modal-overlay" id="logoutModal">
+    <div class="logout-modal">
+        <div class="logout-icon">↪</div>
+
+        <h2>Leaving so soon?</h2>
+        <p>Are you sure you want to log out of your BookLoop admin account?</p>
+
+        <div class="logout-modal-actions">
+            <button id="cancelLogout" class="cancel-logout">
+                Stay Logged In
+            </button>
+
+            <button id="confirmLogout" class="confirm-logout">
+                Yes, Logout
+            </button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
