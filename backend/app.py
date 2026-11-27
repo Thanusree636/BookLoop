@@ -80,10 +80,7 @@ def verify_otp(entered_otp, stored_hash):
 app = Flask(__name__)
 socketio = SocketIO(
     app,
-    cors_allowed_origins=[
-        "http://127.0.0.1:5501",
-        "http://127.0.0.2:5501"
-    ],
+    cors_allowed_origins=None,
     manage_session=False
 )
 CORS(
@@ -1092,12 +1089,22 @@ def get_exchange_messages(request_id):
 # HOME AND HEALTH APIs
 # =====================================================
 
+# Serve BookLoop main website
 @app.route("/")
 def home():
-    return jsonify({
-        "message": "Welcome to BookLoop API!",
-        "status": "Backend is running successfully"
-    })
+    return send_from_directory(os.path.dirname(app.root_path), "index.html")
+
+
+# Serve main frontend CSS
+@app.route("/styles.css")
+def main_css():
+    return send_from_directory(os.path.dirname(app.root_path), "styles.css")
+
+
+# Serve main frontend JavaScript
+@app.route("/app.js")
+def main_js():
+    return send_from_directory(os.path.dirname(app.root_path), "app.js")
 
 
 @app.route("/api/health")
